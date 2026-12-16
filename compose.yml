@@ -72,6 +72,10 @@ services:
       - --advertise-rpc-addr redpanda:33145
       - --mode dev-container
       - --smp 1
+      # dev-container обнуляет reserve-memory, и без --memory Seastar считает
+      # своей почти всю память хоста: кэш брокера разрастался до 1,5 ГБ и уходил
+      # в своп при 35 МБ рабочего набора. 1G с запасом для 7 тем.
+      - --memory 1G
       - --default-log-level=info
     volumes:
       - ${VOLUME_REDPANDA_PATH:-redpanda}:/var/lib/redpanda/data
